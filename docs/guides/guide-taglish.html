@@ -1,0 +1,130 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page{size:A4;margin:14mm}
+body{font-family:Inter,Helvetica,Arial,sans-serif;color:#1e293b;font-size:12.5px;line-height:1.5;margin:0}
+.page{page-break-after:always}.page:last-child{page-break-after:auto}
+h1{font-size:30px;color:#1e3a5f;margin:0 0 4px}h2{font-size:20px;color:#1e3a5f;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.step{background:#e11d48;color:#fff;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+img{width:100%;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0}
+.sub{color:#64748b;margin-bottom:14px}
+ol,ul{margin:6px 0 6px 18px;padding:0}li{margin:3px 0}
+.n{display:inline-block;background:#e11d48;color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;font-weight:700;font-size:11px;line-height:18px;margin-right:4px}
+.tip{background:#eff6ff;border-left:4px solid #2563eb;padding:8px 12px;border-radius:4px;margin:8px 0}
+.warn{background:#fff7ed;border-left:4px solid #ea580c;padding:8px 12px;border-radius:4px;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #cbd5e1;padding:6px 9px;text-align:left}th{background:#f1f5f9}
+.cover{text-align:center;padding-top:60mm}.cover img{width:200px;border:0}
+.b{padding:2px 9px;border-radius:99px;font-weight:600;font-size:11px}
+.sm{width:80%;display:block;margin:8px auto}
+</style></head><body>
+<div class="page cover"><img src="../../frontend/logo.png"><h1 style="font-size:38px;margin-top:30px">Expense Liquidation</h1>
+<div style="font-size:20px;color:#475569">Gabay para sa Empleyado</div>
+<p class="sub" style="margin-top:30px">Paano mag-submit ng liquidation request,<br>mag-attach ng resibo, at sundan kung nasaan na ito.</p>
+<p style="margin-top:60mm;color:#94a3b8">Sample lang ang data sa mga screenshot (sample employee na &quot;Dela Cruz, Juan&quot;).</p></div>
+
+<div class="page"><h2>Bago ka magsimula</h2>
+<p class="sub">Ihanda muna ang mga ito:</p>
+<ul><li>Ang <b>Biometric ID no.</b> mo (yung number mo sa attendance).</li>
+<li><b>Malinaw na picture ng bawat resibo</b> — isang picture kada gastos. Siguraduhing mabasa ang numbers at sulat.</li>
+<li>Petsa, lugar, halaga, at dahilan ng bawat gastos.</li></ul>
+<h2 style="margin-top:18px">Mga rule na dapat tandaan</h2>
+<table><tr><th>Rule</th><th>Ibig sabihin</th></tr>
+<tr><td>Kailan pwede mag-submit</td><td><b>Sabado hanggang Miyerkules</b> lang. <b>Sarado ang Huwebes at Biyernes</b> (processing). Bukas ulit sa Sabado.</td></tr>
+<tr><td>Petsa ng gastos</td><td>Dapat <b>hindi lalampas ng 1 buwan</b> ang nakaraan. Bawal ang petsang hindi pa dumarating.</td></tr>
+<tr><td>Resibo</td><td><b>Kailangan</b> sa bawat line. Picture lang. Kapag malaki ang picture, kusa itong liliitan ng app.</td></tr>
+<tr><td>Category</td><td>Fare, Accommodation, Timesheet. (Ang Meal Allowance ay galing sa Utilities tab — tingnan ang pages 8 hanggang 10.)</td></tr>
+<tr><td>Bayad</td><td>Ang approved na request ay ica-credit tuwing <b>Biyernes</b> (makikita sa <b>Crediting Date</b> sa My Requests).</td></tr></table>
+<h2 style="margin-top:18px">Ano ang ibig sabihin ng status</h2>
+<table><tr><th>Status</th><th>Ibig sabihin</th></tr>
+<tr><td><span class="b" style="background:#fef3c7;color:#92400e">Pending</span></td><td>Naipasa na. Hinihintay pa ang Approver mo.</td></tr>
+<tr><td><span class="b" style="background:#dcfce7;color:#166534">Approved</span></td><td>Pumayag na ang Approver. Susunod ay review.</td></tr>
+<tr><td><span class="b" style="background:#e0e7ff;color:#3730a3">Disbursed</span></td><td>Tapos na lahat ng check. Ica-credit sa Crediting Date.</td></tr>
+<tr><td><span class="b" style="background:#fee2e2;color:#991b1b">Rejected</span></td><td>Hindi tinanggap. Buksan ang request para makita ang dahilan, tapos mag-submit ng bago at tamang request.</td></tr></table></div>
+
+<div class="page"><h2><span class="step">1</span>Mag-log in</h2>
+<p class="sub">Buksan ang Expense Liquidation page sa phone o computer.</p>
+<img src="shots/c1.png" style="width:85%;display:block;margin:8px auto">
+<ol><li><span class="n">1</span>I-type ang <b>Biometric ID no.</b> mo.</li><li><span class="n">2</span>Pindutin ang <b>Continue</b>.</li></ol>
+<div class="tip">Lumabas na &ldquo;not found&rdquo; o &ldquo;inactive&rdquo;? Check ang number. Kung tama naman, sabihan ang Payroll.</div>
+<h2 style="margin-top:20px"><span class="step">2</span>Ang home screen mo</h2>
+<img src="shots/c2.png" style="width:85%;display:block;margin:8px auto">
+<ol><li><span class="n">1</span>Pangalan, ID, at Mother Branch mo — siguraduhing ikaw ito.</li><li><span class="n">2</span><b>New Request</b> — dito gagawa ng bagong request.</li><li><span class="n">3</span><b>My Requests</b> — dito makikita lahat ng naipasa mo na.</li><li><span class="n">4</span><b>Switch employee</b> — para mag-log out (gamitin ito kung shared ang device).</li></ol></div>
+
+<div class="page"><h2><span class="step">3</span>Magdagdag ng gastos (line)</h2>
+<p class="sub">Isang resibo = isang &ldquo;line item&rdquo;. Pwedeng madami ang line sa isang request.</p>
+<img src="shots/c3.png" style="width:80%;display:block;margin:8px auto">
+<ol><li><span class="n">1</span>Pindutin ang <b>Add Line Item</b>. Lalabas ang blangkong form.</li></ol>
+<div class="tip">Blangko ang form sa simula. Magdagdag ng kasing-dami ng kailangan (hal. 11 resibo = 11 line).</div>
+<h2 style="margin-top:16px"><span class="step">4</span>Punan ang line</h2>
+<img src="shots/c4.png" style="width:80%;display:block;margin:8px auto"><p class="sub">Ang numbers 1 hanggang 7 ay nasa table sa susunod na page.</p></div>
+
+<div class="page"><h2><span class="step">4</span>Punan ang line (tuloy)</h2>
+<table><tr><th></th><th>Field</th><th>Ilagay dito</th></tr>
+<tr><td><span class="n">1</span></td><td>Date</td><td>Petsa ng gastos (hindi lalampas ng 1 buwan, hindi pwede ang future date).</td></tr>
+<tr><td><span class="n">2</span></td><td>Category</td><td>Fare, Accommodation, o Timesheet.</td></tr>
+<tr><td><span class="n">3</span></td><td>Base Location</td><td>Branch o lugar ng gastos. Mag-type at pumili sa suggestions, o i-type mo mismo.</td></tr>
+<tr><td><span class="n">4</span></td><td>Amount</td><td>Halagang nakasulat sa resibo, sa piso.</td></tr>
+<tr><td><span class="n">5</span></td><td>Description</td><td>Maikling dahilan, hal. <i>Taxi papunta sa client</i>.</td></tr>
+<tr><td><span class="n">6</span></td><td>Receipt</td><td>Pindutin ang <b>Choose File</b>, kumuha o pumili ng malinaw na picture ng resibo. <b>Kailangan ito.</b></td></tr>
+<tr><td><span class="n">7</span></td><td>Trash icon</td><td>Pang-delete ng line kung nagkamali ka.</td></tr></table>
+<div class="warn"><b>Hindi gumagalaw ang Submit?</b> May field na hindi pa napupunan. Magiging pula ang field na iyon at lilipat ang screen doon — punan mo lang, tapos subukan ulit.</div>
+<h2 style="margin-top:18px"><span class="step">5</span>I-check at i-submit</h2>
+<img src="shots/c5.png" style="width:90%;display:block;margin:8px auto">
+<ol><li><span class="n">1</span>Magdagdag pa ng line kung may iba ka pang resibo.</li><li><span class="n">2</span>Kusang nag-a-update ang <b>Total Amount</b> — ikumpara sa mga resibo mo.</li><li><span class="n">3</span>Pindutin ang <b>Submit Request</b> nang <u>isang beses lang</u>.</li></ol></div>
+
+<div class="page"><h2><span class="step">6</span>Pagkatapos mag-Submit</h2>
+<p>Ise-save ng app ang request at mga picture, tapos dadalhin ka sa <b>My Requests</b>. May card na magpapakita ng progress ng pag-upload ng pictures.</p>
+<div class="warn"><b>Huwag mag-submit ulit</b> kahit mabagal. Tingnan muna ang My Requests. Iwanang bukas ang page hanggang matapos ang progress card. Kung mawala ang signal, kusa itong susubok ulit. Kung tumigil na may error, pindutin ang <b>Retry</b> sa card.</div>
+<h2 style="margin-top:18px"><span class="step">7</span>Sundan ang mga request mo</h2>
+<img src="shots/c6.png" style="width:90%;display:block;margin:8px auto">
+<ol><li><span class="n">1</span>Bawat row ay may Request ID, petsa, total, <b>Status</b>, at <b>Crediting Date</b> (kapag Disbursed na).</li></ol>
+<p><b>Pindutin ang kahit anong row</b> para makita ang detalye:</p>
+<img src="shots/c7.png" style="width:90%;display:block;margin:8px auto">
+<ul><li>Makikita ang bawat line: category, lugar, halaga, at description. Pindutin ang line para makita ang resibo (pwedeng i-zoom).</li>
+<li>Makikita rin kung sino ang nag-approve o nag-review at kailan.</li>
+<li>Pwedeng markahan ng Approver ang isang line bilang <b>&ldquo;Not included&rdquo;</b> (may dahilan) kapag hindi ito valid na gastos. Gagawin itong 0.00.</li>
+<li>Kung <b>Rejected</b>, nasa remarks ang dahilan. Mag-submit ng bago at tamang request.</li></ul>
+<div class="tip">Ang Disbursed at Rejected na request ay mawawala sa listahan mo kinabukasan pagkatapos ng Crediting / Rejected date.</div></div>
+
+<div class="page"><h2>Meal Allowance (Utilities tab)</h2>
+<p>Lalabas lang ang <b>Utilities</b> tab para sa Area Head, Technical, Audit, at Head Office. Kung wala ito sa iyo, hindi ito para sa role mo. Kinukuwenta nito ang meal allowance mo mula sa biometric attendance, tapos pwede itong ilagay kusa sa request mo.</p>
+<h2 style="margin-top:12px"><span class="step">A</span>Piliin ang duty date at i-load ang attendance</h2>
+<img src="shots/u1.png" style="width:78%;display:block;margin:8px auto">
+<ol><li><span class="n">1</span>Buksan ang <b>Utilities</b> tab.</li>
+<li><span class="n">2</span>Piliin ang <b>Duty Date</b>.</li>
+<li><span class="n">3</span>I-tick ang <b>Duty crosses midnight</b> lang kung inabot ka ng kinabukasan, tapos ilagay ang petsa ng kinabukasan.</li>
+<li><span class="n">4</span>Pindutin ang <b>Load Attendance</b>. Lalabas ang Log In / Log Out records mo sa petsang iyon.</li></ol>
+<div class="tip">&ldquo;No attendance records found&rdquo;? Check ang petsa, o tiyaking na-sync na ang attendance mo.</div></div>
+
+<div class="page"><h2><span class="step">B</span>Piliin ang Start IN at End OUT, tapos i-save</h2>
+<img src="shots/u2.png" style="width:78%;display:block;margin:8px auto">
+<ol><li><span class="n">1</span><b>Start IN</b> — piliin ang oras ng simula ng duty mo.</li>
+<li><span class="n">2</span><b>End OUT</b> — piliin ang oras ng tapos mo. Ang allowance ay base sa lugar kung saan ka nag-log out.</li>
+<li><span class="n">3</span>Ipapakita ng summary ang <b>Duty Hours</b>, <b>Location</b>, <b>Regular Meal Allowance</b>, <b>Total</b>, at kung may <b>Photo Proof</b>.</li>
+<li><span class="n">4</span>I-check, tapos pindutin ang <b>Confirm &amp; Save</b>.</li></ol>
+<ul><li>Kapag <b>wala pang 5 oras</b> ang duty, walang regular meal allowance.</li>
+<li>Kapag ang End OUT mo ay between 10 PM at 6 AM, lalabas ang <b>Midnight Allowance</b> box — i-type ang halaga.</li>
+<li>Kung hindi makita ang lugar mula sa GPS, i-type mo mismo ang Regular Meal Allowance.</li></ul>
+<div class="warn">Dapat mas huli ang End OUT kaysa sa Start IN. Kung hindi, hindi lalabas ang summary.</div></div>
+
+<div class="page"><h2><span class="step">C</span>Ilagay sa request mo</h2>
+<img src="shots/u3.png" style="width:78%;display:block;margin:8px auto">
+<ol><li><span class="n">1</span>Berdeng mensahe ang magsasabing na-save na (hal. <i>Meal allowance record MA#000012 saved</i>).</li>
+<li><span class="n">2</span>Pindutin ang <b>Add to New Request</b>.</li></ol>
+<p>Dadalhin ka sa <b>New Request</b> na may nakalagay nang line:</p>
+<img src="shots/u4.png" style="width:78%;display:block;margin:8px auto">
+<ol><li><span class="n">1</span>Naka-lock ang Category sa <b>Meal Allowance</b>.</li>
+<li><span class="n">2</span>Naka-lock din ang Date at Amount — hindi mababago.</li>
+<li><span class="n">3</span>Ang Description ay ang biyahe mo: Simula → Dulo (oras).</li>
+<li><span class="n">4</span>Ang <b>attendance photo</b> mo ang kusang nagiging resibo — wala nang i-upload.</li></ol>
+<div class="tip">Pwede mong ayusin ang Base Location kung iba ang totoong lugar. Pwede ka pang magdagdag ng ibang line, tapos pindutin ang <b>Submit Request</b>.</div>
+<div class="warn">Kung walang photo ang End OUT record mo, hindi ito maidadagdag sa request (na-save pa rin ang record). Sabihan ang Payroll.</div></div>
+
+<div class="page"><h2>Mabilis na sagot sa mga problema</h2>
+<table><tr><th>Problema</th><th>Gawin</th></tr>
+<tr><td>&ldquo;Submissions are closed&rdquo;</td><td>Huwebes o Biyernes ngayon. Mag-submit ulit sa Sabado.</td></tr>
+<tr><td>&ldquo;Connection problem&rdquo;</td><td>Check ang signal at subukan ulit. Huwag munang mag-submit ulit hangga&rsquo;t hindi mo natitingnan ang My Requests.</td></tr>
+<tr><td>Hindi tinanggap ang petsa</td><td>Mahigit 1 buwan na ang petsa, o future date ito.</td></tr>
+<tr><td>Mali ang na-type na amount</td><td>Bago mag-submit: baguhin lang ang field. Pagkatapos mag-submit: sabihan ang Approver mo — pwede niyang iwasto ang amount ng line habang siya ang may hawak ng request.</td></tr>
+<tr><td>Pending pa rin ang request</td><td>Hindi pa ito napapansin ng Approver mo. I-follow up siya.</td></tr>
+<tr><td>Luma ang listahan sa My Requests</td><td>Minsan may delay ng ilang minuto. I-refresh ang page.</td></tr></table>
+<p class="sub" style="margin-top:14px;text-align:center">Kailangan ng tulong? Makipag-ugnayan sa Payroll.</p></div>
+</body></html>
