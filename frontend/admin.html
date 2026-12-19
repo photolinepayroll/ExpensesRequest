@@ -171,6 +171,15 @@
         <div class="card">
           <h2>Grant Submission Exemption</h2>
           <p class="muted">Lets one employee submit outside the normal Saturday–Wednesday window. Valid for 1 hour from the moment it's granted.</p>
+          <div class="field">
+            <label for="exemption-extra-months">Older receipts</label>
+            <select id="exemption-extra-months">
+              <option value="0">Normal limit (last 1 month)</option>
+              <option value="1">Allow +1 month older (up to 2 months back)</option>
+              <option value="2">Allow +2 months older (up to 3 months back)</option>
+              <option value="3">Allow +3 months older (up to 4 months back)</option>
+            </select>
+          </div>
           <div class="field hero-field">
             <label for="exemption-employee-search">Search employee (name or Biometric ID)</label>
             <input type="text" id="exemption-employee-search" autocomplete="off">

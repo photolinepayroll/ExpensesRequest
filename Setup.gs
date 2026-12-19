@@ -36,7 +36,7 @@ function setupSheets() {
 
   createOrMigrateSheet_(ss, SHEET_SUBMISSION_EXEMPTIONS,
     ['ExemptionID', 'EmployeeID', 'EmployeeName', 'GrantedBy', 'GrantedDate',
-     'ExpiresAt', 'RevokedBy', 'RevokedDate']);
+     'ExpiresAt', 'RevokedBy', 'RevokedDate', 'ExtraMonths']);
 
   // Remove the default "Sheet1" if it's still empty and unused.
   var defaultSheet = ss.getSheetByName('Sheet1');

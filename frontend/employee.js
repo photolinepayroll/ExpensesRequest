@@ -227,7 +227,7 @@ function setEmployeeTab(tab) {
   $('view-utilities').classList.toggle('hidden', tab !== 'utilities');
 
   if (tab === 'my-requests') loadMyRequests();
-  if (tab === 'new-request') applySubmissionWindowState_();
+  if (tab === 'new-request') { applySubmissionWindowState_(); applyDateRangeExemption_(); }
 }
 
 // Requests are only accepted Saturday through Wednesday (payroll processes
@@ -318,6 +318,36 @@ function applySubmissionWindowState_() {
 
 var lineItemCounter = 0;
 
+// Extra months of back-dating a Verifier-granted exemption currently allows
+// this employee (0 = normal 1-month rule). UX mirror only — Validation.gs
+// re-checks on every submit. Fails closed to 0 on any error.
+var extraMonthsAllowed_ = 0;
+
+function earliestAllowedDate_() {
+  var d = new Date();
+  d.setMonth(d.getMonth() - (1 + extraMonthsAllowed_));
+  return d;
+}
+
+function applyDateRangeExemption_() {
+  runServer('checkMySubmissionExemption', currentEmployee.EmployeeID)
+    .then(function (result) { return (result && result.exempt && Number(result.extraMonths)) || 0; })
+    .catch(function () { return 0; })
+    .then(function (months) {
+      extraMonthsAllowed_ = months;
+      var min = formatDateForInput_(earliestAllowedDate_());
+      document.querySelectorAll('.li-date, .li-cutoffEndDate').forEach(function (el) { el.min = min; });
+      var note = $('date-exemption-note');
+      if (note) {
+        if (months) {
+          setMessage(note, 'Exemption active — you may file expenses dated up to ' + (1 + months) + ' months back.', false);
+        } else {
+          hideEl(note);
+        }
+      }
+    });
+}
+
 function resetLineItems() {
   $('line-items-container').innerHTML = '';
   lineItemCounter = 0;
@@ -403,10 +433,8 @@ function addLineItemRow() {
 
   var dateInput = clone.querySelector('.li-date');
   var today = new Date();
-  var oneMonthAgo = new Date(today);
-  oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
   dateInput.max = formatDateForInput_(today);
-  dateInput.min = formatDateForInput_(oneMonthAgo);
+  dateInput.min = formatDateForInput_(earliestAllowedDate_());
   clone.querySelector('.li-cutoffEndDate').max = dateInput.max;
   clone.querySelector('.li-cutoffEndDate').min = dateInput.min;
 
@@ -617,7 +645,7 @@ function handleSubmitRequest() {
   // Validation.gs remains the authoritative check regardless of this result.
   isSubmissionAllowed_().then(function (allowed) {
     if (!allowed) {
-      applySubmissionWindowState_();
+      applySubmissionWindowState_(); applyDateRangeExemption_();
       setMessage(errorEl, 'Submissions are closed today. See the notice above.', true);
       return;
     }

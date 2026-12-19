@@ -56,15 +56,40 @@ function revokeAllActiveForEmployee_(employeeId, actorName, now) {
   });
 }
 
+// Max extra months of back-dating an exemption can add on top of the normal
+// 1-month rule (so at most 1 + 3 = 4 months back).
+var MAX_EXTRA_MONTHS_ = 3;
+
+// How many extra months (0-3) of back-dating this row grants. Rows created
+// before the ExtraMonths column existed read as blank -> 0.
+function extraMonthsOfExemption_(row) {
+  var n = Math.floor(Number(row && row.ExtraMonths));
+  if (!(n > 0)) return 0;
+  return Math.min(n, MAX_EXTRA_MONTHS_);
+}
+
+// Extra months of back-dating currently allowed for one employee (0 = none).
+function getActiveExtraMonthsForEmployee_(employeeId) {
+  if (!employeeId) return 0;
+  return extraMonthsOfExemption_(getActiveExemptionForEmployee_(employeeId));
+}
+
 // Grants (or re-grants, replacing any existing active exemption) a 1-hour
-// submission-window exemption to one employee. Verifier-only.
-function grantSubmissionExemption(employeeId, userId, password) {
+// submission exemption to one employee. Verifier-only. Always bypasses the
+// Thu/Fri block; optionally (extraMonths 1-3) also lets that employee date
+// line items up to that many months further back than the normal 1 month.
+function grantSubmissionExemption(employeeId, userId, password, extraMonths) {
   var approverResult = getApproverByCredentials_(userId, password);
   if (!approverResult.found) {
     return { success: false, error: approverResult.error };
   }
   if (approverResult.role !== ROLE_AUTHORIZER) {
     return { success: false, error: 'This action requires the ' + ROLE_AUTHORIZER + ' role.' };
+  }
+
+  var extra = (extraMonths === undefined || extraMonths === null || extraMonths === '') ? 0 : Number(extraMonths);
+  if (!isFinite(extra) || extra < 0 || extra > MAX_EXTRA_MONTHS_ || Math.floor(extra) !== extra) {
+    return { success: false, error: 'Extra months must be a whole number from 0 to ' + MAX_EXTRA_MONTHS_ + '.' };
   }
 
   var employeeResult = getEmployeeByID(employeeId);
@@ -97,10 +122,11 @@ function grantSubmissionExemption(employeeId, userId, password) {
       GrantedDate: now,
       ExpiresAt: expiresAt,
       RevokedBy: '',
-      RevokedDate: ''
+      RevokedDate: '',
+      ExtraMonths: extra
     });
 
-    return { success: true, exemptionId: exemptionId, expiresAt: expiresAt.toISOString() };
+    return { success: true, exemptionId: exemptionId, expiresAt: expiresAt.toISOString(), extraMonths: extra };
   } catch (e) {
     return { success: false, error: 'Grant failed: ' + e.message };
   } finally {
@@ -158,7 +184,8 @@ function getActiveSubmissionExemptions() {
         EmployeeName: row.EmployeeName,
         GrantedBy: row.GrantedBy,
         GrantedDate: row.GrantedDate,
-        ExpiresAt: row.ExpiresAt
+        ExpiresAt: row.ExpiresAt,
+        ExtraMonths: extraMonthsOfExemption_(row)
       };
     })
     .sort(function (a, b) { return new Date(a.ExpiresAt) - new Date(b.ExpiresAt); });
@@ -168,5 +195,5 @@ function getActiveSubmissionExemptions() {
 // exemption? Powers the employee-side New Request banner/Submit-button mirror.
 function checkMySubmissionExemption(employeeId) {
   var active = getActiveExemptionForEmployee_(employeeId);
-  return active ? { exempt: true, expiresAt: active.ExpiresAt } : { exempt: false };
+  return active ? { exempt: true, expiresAt: active.ExpiresAt, extraMonths: extraMonthsOfExemption_(active) } : { exempt: false, extraMonths: 0 };
 }

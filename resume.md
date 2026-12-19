@@ -1232,3 +1232,14 @@ for the exact done/not-done breakdown, summarized here:**
     "Only Guardacasa, Jayriel Quinto can edit line items" error for ADMIN. No `clasp`/login here and the user has no
     computer, so the plan is the manual Apps Script editor paste + New version deploy (see CLAUDE.md item 44 status).
     Also open: user's retest of the Meal Allowance fix (item 44) for BIO 51077 on 2026-10-09 after Pages updates.
+
+45. **Submission Exemption can also allow older receipts (+1 to +3 months).** The existing Verifier-only,
+    1-hour exemption (`ExemptionService.gs`) gained an optional `extraMonths` (0-3) argument on
+    `grantSubmissionExemption` and a new `ExtraMonths` column on `SubmissionExemptions` (re-run `setupSheets()`;
+    blank on old rows = 0). `Validation.gs`'s date check uses `1 + getActiveExtraMonthsForEmployee_()` months
+    back for that employee only while the exemption is active (same expiry/revoke/replace rules as before; a
+    grant always also lifts the Thu/Fri block). Frontend: "Older receipts" dropdown on admin.html's exemption
+    tab, `ExtraMonths` shown in the active list; `employee.js`'s `applyDateRangeExemption_` widens the date
+    inputs' `min` and shows a note (fails closed to 1 month). `checkMySubmissionExemption` now returns
+    `extraMonths`. **Backend change: needs `clasp push -f` + `clasp deploy -i` + `setupSheets()`.** Verified
+    with syntax checks and a Node harness for the active/expired/revoked/legacy/cap logic; not run in a browser.

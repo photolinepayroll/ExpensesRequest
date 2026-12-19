@@ -1116,14 +1116,18 @@ function grantExemptionFor_(employeeId, employeeName) {
 
   if (!ensureApproverPassword_()) return; // cancelled
 
-  runServer('grantSubmissionExemption', employeeId, currentApprover.userId, currentApprover.password)
+  var extraMonths = Number($('exemption-extra-months').value) || 0;
+
+  runServer('grantSubmissionExemption', employeeId, currentApprover.userId, currentApprover.password, extraMonths)
     .then(function (result) {
       if (!result.success) {
         currentApprover.password = null; // can't tell if the password was the problem — re-prompt next time
         setMessage(errorEl, result.error, true);
         return;
       }
-      setMessage(successEl, employeeName + ' may now submit until ' + formatTimeDisplay(result.expiresAt) + '.', false);
+      setMessage(successEl, employeeName + ' may now submit until ' + formatTimeDisplay(result.expiresAt) + '.' +
+        (result.extraMonths ? ' Receipts up to ' + (1 + result.extraMonths) + ' months old are allowed.' : ''), false);
+      $('exemption-extra-months').value = '0';
       $('exemption-employee-search').value = '';
       $('exemption-search-results').innerHTML = '';
       loadActiveExemptions();
@@ -1158,7 +1162,8 @@ function renderActiveExemptions_() {
     return '<div class="exemption-active-row" data-exemption-id="' + escapeHtml_(row.ExemptionID) + '">' +
       '<div><span class="name">' + escapeHtml_(row.EmployeeName) + '</span> ' +
       '<span class="muted">(' + escapeHtml_(row.EmployeeID) + ')</span><br>' +
-      '<span class="muted">Granted by ' + escapeHtml_(row.GrantedBy) + '</span></div>' +
+      '<span class="muted">Granted by ' + escapeHtml_(row.GrantedBy) +
+      (row.ExtraMonths ? ' · +' + escapeHtml_(row.ExtraMonths) + ' month(s) older receipts allowed' : '') + '</span></div>' +
       '<span class="exemption-countdown">' + formatCountdown_(remainingMs) + '</span>' +
       '<button class="btn btn-danger btn-solid btn-small" type="button">Revoke</button>' +
       '</div>';

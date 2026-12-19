@@ -49,8 +49,11 @@ function validateSubmission_(payload) {
 
   var today = new Date();
   today.setHours(0, 0, 0, 0);
+  // Normal rule: 1 month back. A Verifier-granted exemption (ExemptionService.gs)
+  // can add 1-3 extra months for this one employee while it is active.
+  var allowedMonths = 1 + getActiveExtraMonthsForEmployee_(payload.employeeId);
   var oneMonthAgo = new Date(today);
-  oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+  oneMonthAgo.setMonth(oneMonthAgo.getMonth() - allowedMonths);
 
   // Shared by both a line's start date and (for Timesheet) its cut-off end
   // date — same future/one-month-ago window applies to both.
@@ -64,7 +67,7 @@ function validateSubmission_(payload) {
       return fieldLabel + 'date cannot be in the future.';
     }
     if (d.getTime() < oneMonthAgo.getTime()) {
-      return fieldLabel + 'date must be within the last 1 month.';
+      return fieldLabel + 'date must be within the last ' + allowedMonths + (allowedMonths === 1 ? ' month.' : ' months.');
     }
     return null;
   }

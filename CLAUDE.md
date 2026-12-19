@@ -1115,3 +1115,14 @@ cache patching) is fully deployed; see `resume.md` for the full narrative histor
 ## Security model (intentional, not an oversight)
 
 The `/exec` URL is a fully open, unauthenticated-at-the-transport-level API once deployed with "Anyone" access — anyone with the URL can call any of the `API_ACTIONS` directly (not just through the UI). `submitLiquidationRequest` has no application-level identity check at all beyond the Employee ID text match. `advanceRequestStage`, `updateLineItemAmount`, `grantSubmissionExemption`, and `revokeSubmissionExemption` are somewhat better: each requires a valid, active User ID + matching password from the `Approvers` sheet *and* that account's role matching what the action requires (`REQUIRED_ROLE_BY_STATUS`, or a hardcoded `ROLE_AUTHORIZER` check for the exemption actions) — so stolen/guessed credentials are required to act at all, and the audit trail's names are the server-resolved `FullName` rather than anything client-typed. But passwords are plain text in a Sheet, there's no rate-limiting/lockout on wrong guesses, and there's no session expiry — this is "harder to spoof by accident," not real authentication. This is a deliberate, incremental trade-off (see README), not something to silently "fix" further by adding real auth/hashing — if requirements change, that needs an explicit design conversation first.
+
+45. **Submission Exemption can also allow older receipts (+1 to +3 months).** The existing Verifier-only,
+    1-hour exemption (`ExemptionService.gs`) gained an optional `extraMonths` (0-3) argument on
+    `grantSubmissionExemption` and a new `ExtraMonths` column on `SubmissionExemptions` (re-run `setupSheets()`;
+    blank on old rows = 0). `Validation.gs`'s date check uses `1 + getActiveExtraMonthsForEmployee_()` months
+    back for that employee only while the exemption is active (same expiry/revoke/replace rules as before; a
+    grant always also lifts the Thu/Fri block). Frontend: "Older receipts" dropdown on admin.html's exemption
+    tab, `ExtraMonths` shown in the active list; `employee.js`'s `applyDateRangeExemption_` widens the date
+    inputs' `min` and shows a note (fails closed to 1 month). `checkMySubmissionExemption` now returns
+    `extraMonths`. **Backend change: needs `clasp push -f` + `clasp deploy -i` + `setupSheets()`.** Verified
+    with syntax checks and a Node harness for the active/expired/revoked/legacy/cap logic; not run in a browser.
